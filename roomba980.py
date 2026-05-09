@@ -20,6 +20,7 @@ from serial.tools import list_ports
 
 
 DEFAULT_BAUD = 57600
+__version__ = "0.1.0"
 
 
 @dataclass(frozen=True)
@@ -181,6 +182,7 @@ def try_ping(port: str, baud: int) -> bool:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Control a Roomba 980 over a serial/Open Interface cable.")
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument("--port", help="COM port, for example COM5")
     parser.add_argument("--baud", type=int, default=DEFAULT_BAUD, help="baud rate, defaults to 57600 for the tested Roomba 980")
 
@@ -220,3 +222,8 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv[1:]))
+
+
+def cli() -> int:
+    """Console-script entry point."""
+    return main(sys.argv[1:])

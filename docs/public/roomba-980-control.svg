@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Roomba 980 Control icon</title>
+  <desc id="desc">A flat geometric robot vacuum with serial control signal lines.</desc>
+  <rect width="128" height="128" rx="24" fill="#111827"/>
+  <circle cx="64" cy="66" r="38" fill="#f8fafc"/>
+  <circle cx="64" cy="66" r="28" fill="#dbeafe"/>
+  <circle cx="64" cy="66" r="12" fill="#2563eb"/>
+  <path d="M31 83c9 16 25 24 43 19 11-3 20-11 25-21" fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="round"/>
+  <path d="M28 43h18M82 29h18M88 43h12" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
+  <path d="M46 43c9-10 27-14 42 0" fill="none" stroke="#34d399" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="28" cy="43" r="5" fill="#34d399"/>
+  <circle cx="100" cy="29" r="5" fill="#34d399"/>
+  <circle cx="100" cy="43" r="5" fill="#34d399"/>
+</svg>
