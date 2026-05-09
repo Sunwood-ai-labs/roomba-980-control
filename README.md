@@ -1,34 +1,56 @@
-# Roomba 980 Control
+<div align="center">
+  <img src="docs/public/roomba-980-control.svg" alt="Roomba 980 Control icon" width="112">
+  <h1>Roomba 980 Control</h1>
+  <p>Windows-friendly Python tools for controlling an iRobot Roomba 980 over its micro USB serial/Open Interface connection.</p>
+</div>
 
-Small Windows-friendly tools for controlling an iRobot Roomba 980 over its micro USB serial/Open Interface connection.
+<p align="center">
+  <a href="README.ja.md">日本語</a> | <strong>English</strong>
+</p>
 
-This repo was tested with:
+<p align="center">
+  <a href="https://github.com/Sunwood-ai-labs/roomba-980-control/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Sunwood-ai-labs/roomba-980-control/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green.svg"></a>
+  <img alt="Python" src="https://img.shields.io/badge/python-3.10%2B-blue.svg">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows-lightgrey.svg">
+</p>
 
-- Roomba 980 connected by a data-capable micro USB cable
+## 🚦 Overview
+
+`roomba-980-control` is a compact command-line helper for the Roomba Open Interface over a Windows COM port. It was created from a verified USB serial workflow on a Roomba 980 and focuses on short, conservative commands that are easy to inspect.
+
+Tested hardware and connection:
+
+- Roomba 980 connected with a data-capable micro USB cable
 - Windows PowerShell
 - Python 3.12
 - `pyserial`
 - USB serial port detected as `COM5`
 - Open Interface baud rate: `57600`
 
-## Safety
+## ⚠️ Safety First
 
-Start with the robot lifted slightly off the floor, or placed where a short movement cannot pull the USB cable. The drive command enters Safe mode, moves briefly, and then sends a stop packet, but the robot is still a physical machine.
+Start with the robot lifted slightly off the floor, or place it where a short movement cannot pull the USB cable. The drive command enters Safe mode, moves briefly, and sends a stop packet before closing the port, but the robot is still a physical machine.
 
-Keep movement tests short until you trust your cable routing.
+Keep movement tests short until you trust the cable routing and know how the robot responds.
 
-## Setup
+## 📦 Installation
 
-Install Python dependencies:
+Install from this repository:
 
 ```powershell
-cd C:\Prj\roomba-980-control
+git clone https://github.com/Sunwood-ai-labs/roomba-980-control.git
+cd roomba-980-control
+python -m pip install -e .
+```
+
+For a minimal dependency install without the console command:
+
+```powershell
 python -m pip install -r requirements.txt
 ```
 
-This repository only includes the USB serial workflow that was tested on the robot.
-
-## Connect The Robot
+## 🔌 Connect The Robot
 
 Use a data-capable micro USB cable. A charging-only cable will not create a COM port.
 
@@ -44,21 +66,21 @@ If the robot does not appear as a USB serial device, put the Roomba into its bui
 List detected serial ports:
 
 ```powershell
-python .\roomba980.py ports
+roomba980 ports
 ```
 
 Expected working example:
 
 ```text
-COM5    USB シリアル デバイス (COM5)    USB VID:PID=27A6:0002 ...
+COM5    USB Serial Device (COM5)    USB VID:PID=27A6:0002 ...
 ```
 
-## Verify Open Interface
+## ✅ Verify Open Interface
 
 Ping the robot:
 
 ```powershell
-python .\roomba980.py --port COM5 ping
+roomba980 --port COM5 ping
 ```
 
 On the tested robot, this returned:
@@ -67,35 +89,41 @@ On the tested robot, this returned:
 COM5 at 57600: got OI mode byte 1
 ```
 
-On this robot, `57600` was the verified baud rate.
+On this robot, `57600` was the verified baud rate. You can override it with `--baud` if your setup differs.
 
-## Verified Commands
+## 🎮 Commands
 
-Read sensors:
+Read common sensor packets:
 
 ```powershell
-python .\roomba980.py --port COM5 sensors
+roomba980 --port COM5 sensors
 ```
 
 Move forward very briefly:
 
 ```powershell
-python .\roomba980.py --port COM5 drive --velocity 100 --radius 32767 --seconds 0.6
+roomba980 --port COM5 drive --velocity 100 --radius 32767 --seconds 0.6
 ```
 
 Move backward very briefly:
 
 ```powershell
-python .\roomba980.py --port COM5 drive --velocity -100 --radius 32767 --seconds 0.6
+roomba980 --port COM5 drive --velocity -100 --radius 32767 --seconds 0.6
 ```
 
 Stop:
 
 ```powershell
-python .\roomba980.py --port COM5 stop
+roomba980 --port COM5 stop
 ```
 
-## Sensor Output
+You can also run the script directly:
+
+```powershell
+python .\roomba980.py --port COM5 sensors
+```
+
+## 📊 Sensor Output
 
 Example:
 
@@ -127,7 +155,18 @@ Useful fields:
 - `charge` / `capacity`: battery charge and estimated capacity in mAh.
 - `left_encoder` / `right_encoder`: wheel encoder counts.
 
-## Troubleshooting
+## 🧪 Development
+
+Install the package with test dependencies:
+
+```powershell
+python -m pip install -e ".[test]"
+python -m pytest
+```
+
+The automated tests cover command encoding and CLI parsing that do not require a connected robot. Hardware behavior should still be checked on a safe bench before trusting movement commands.
+
+## 🛠️ Troubleshooting
 
 ### No COM Port Appears
 
@@ -141,14 +180,21 @@ Useful fields:
 Windows may show the device as `FAILED_START` after a disconnect or robot state change. Unplug and replug the USB cable, then run:
 
 ```powershell
-python .\roomba980.py ports
+roomba980 ports
 ```
 
 ### PermissionError Or Access Denied
 
 Another process may have the COM port open. Close serial terminals, stop old scripts, then retry.
 
-## Files
+## 📁 Repository Layout
 
 - `roomba980.py`: USB serial/Open Interface controller.
-- `requirements.txt`: Python dependency lock for `pyserial`.
+- `requirements.txt`: Minimal runtime dependency file for `pyserial`.
+- `pyproject.toml`: Installable package metadata and console command.
+- `tests/`: Hardware-free tests for packet encoding and CLI behavior.
+- `docs/`: VitePress documentation site source.
+
+## 📄 License
+
+MIT License. See [LICENSE](LICENSE).

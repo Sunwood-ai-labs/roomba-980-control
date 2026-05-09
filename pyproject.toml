@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roomba-980-control"
+version = "0.1.0"
+description = "Windows-friendly serial/Open Interface controller for iRobot Roomba 980."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Sunwood-ai-labs" }
+]
+keywords = ["roomba", "irobot", "serial", "open-interface", "robotics"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: System :: Hardware",
+]
+dependencies = [
+  "pyserial==3.5",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+roomba980 = "roomba980:cli"
+
+[project.urls]
+Homepage = "https://github.com/Sunwood-ai-labs/roomba-980-control"
+Repository = "https://github.com/Sunwood-ai-labs/roomba-980-control"
+Issues = "https://github.com/Sunwood-ai-labs/roomba-980-control/issues"
+
+[tool.setuptools]
+py-modules = ["roomba980"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
